@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva Visión 10x</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #657085;
+      --primary: #ff8a3d;
+      --primary-dark: #e86f1f;
+      --secondary: #1f7ae0;
+      --border: #e3e8f0;
+      --success: #17a673;
+      --shadow: 0 20px 60px rgba(23, 32, 51, 0.12);
+      --radius: 24px;
+    }
+
+    body.dark {
+      --bg: #0d111a;
+      --card: #151b29;
+      --text: #f4f7fb;
+      --muted: #a6b0c3;
+      --border: #2a3345;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 138, 61, 0.18), transparent 35%),
+        radial-gradient(circle at top right, rgba(31, 122, 224, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      width: min(1100px, 92vw);
+      margin: auto;
+      padding: 32px 0 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), #ffd166);
+      color: white;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(255, 138, 61, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      margin: 0 0 4px;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 17px;
+      font-weight: 750;
+      font-family: inherit;
+      font-size: .94rem;
+      transition: .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 12px 22px rgba(255, 138, 61, .28);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: rgba(31, 122, 224, .12);
+      color: var(--secondary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card, .mini-card {
+      background: color-mix(in srgb, var(--card) 94%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .card {
+      padding: clamp(22px, 3vw, 34px);
+    }
+
+    .mini-card {
+      padding: 20px;
+      box-shadow: 0 12px 35px rgba(23, 32, 51, .08);
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 750;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(127, 138, 160, .18);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #ffd166);
+      transition: width .35s ease;
+    }
+
+    .coach-label {
+      display: inline-flex;
+      background: rgba(255, 138, 61, .12);
+      color: var(--primary-dark);
+      border: 1px solid rgba(255, 138, 61, .22);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 850;
+      margin-bottom: 18px;
+      font-size: .9rem;
+    }
+
+    .question {
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      margin: 0 0 12px;
+    }
+
+    .coach-tip, .mini-card p, .mini-card li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: rgba(127, 138, 160, .08);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+
+    textarea:focus {
+      border-color: rgba(255, 138, 61, .65);
+      box-shadow: 0 0 0 4px rgba(255, 138, 61, .13);
+    }
+
+    .answer-preview {
+      display: none;
+      border: 1px solid var(--border);
+      background: rgba(25, 169, 116, .08);
+      border-radius: 20px;
+      padding: 16px;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .answer-preview strong { color: var(--success); }
+
+    .main-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .left-actions, .right-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .final-view { display: none; }
+
+    .final-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .vision-section {
+      border: 1px solid var(--border);
+      background: rgba(127, 138, 160, .07);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 120px;
+    }
+
+    .vision-section h3 {
+      color: var(--primary);
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .vision-section p {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--card);
+      padding: 12px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      font-weight: 750;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      header, .sidebar, .main-card, .toast { display: none !important; }
+      body { background: white; }
+      .layout { display: block; }
+      .final-view { display: block !important; box-shadow: none; border: 0; }
+      .vision-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 880px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .layout { grid-template-columns: 1fr; }
+      .vision-grid { grid-template-columns: 1fr; }
+      .top-actions button { flex: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">10x</div>
+        <div>
+          <h1>Guía Interactiva Visión 10x</h1>
+          <p class="subtitle">Construye tu visión paso a paso, sin mostrar todas las preguntas al inicio.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn-ghost" id="darkModeBtn">🌙 Modo oscuro</button>
+        <button class="btn-ghost" id="resetBtn">Reiniciar</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card main-card" id="coachView">
+        <div class="progress-meta">
+          <span id="stepText">Pregunta 1 de 15</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <span class="coach-label">🔥 Coach 10x</span>
+        <h2 class="question" id="questionTitle"></h2>
+        <p class="coach-tip" id="coachTip"></p>
+
+        <textarea id="answerInput" placeholder="Escribe tu respuesta aquí. No busques perfección: primero claridad, luego ordenamos."></textarea>
+
+        <div class="answer-preview" id="answerPreview"></div>
+
+        <div class="main-actions">
+          <div class="left-actions">
+            <button class="btn-ghost" id="backBtn">Atrás</button>
+            <button class="btn-secondary" id="editBtn">Editar respuesta</button>
+          </div>
+          <div class="right-actions">
+            <button class="btn-secondary" id="finalBtn">Ver mi visión final</button>
+            <button class="btn-primary" id="nextBtn">Siguiente</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="mini-card">
+          <h3>Cómo funciona</h3>
+          <p>Responde una pregunta a la vez. La guía guarda tu avance automáticamente en este navegador.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Coach interno</h3>
+          <p>Si tu respuesta es vaga, la app la convierte en una frase más clara para tu resumen final.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Consejo</h3>
+          <ul>
+            <li>Escribe con honestidad.</li>
+            <li>Agrega números cuando puedas.</li>
+            <li>Piensa en hábitos y sistemas.</li>
+            <li>No escribas para impresionar, escribe para aclararte.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="card final-view" id="finalView">
+        <div class="final-header">
+          <div>
+            <span class="coach-label">✅ Visión final</span>
+            <h2 class="question">Tu Visión 10x ordenada</h2>
+            <p class="coach-tip">Puedes editar, descargar en texto o guardar como PDF.</p>
+          </div>
+          <div class="top-actions">
+            <button class="btn-secondary" id="downloadTxtBtn">Descargar .txt</button>
+            <button class="btn-secondary" id="downloadPdfBtn">Descargar .pdf</button>
+            <button class="btn-primary" id="backToCoachBtn">Volver a editar</button>
+          </div>
+        </div>
+        <div class="vision-grid" id="visionGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Guardado</div>
+
+  <script>
+    const STORAGE_KEY = "vision10x_respuestas_limpia_v1";
+    const STEP_KEY = "vision10x_paso_limpia_v1";
+    const DARK_KEY = "vision10x_dark_limpia_v1";
+
+    const questions = [
+      {
+        key: "vida10x",
+        title: "¿Cómo sería un día ideal de tu vida 10x en 10 años?",
+        tip: "Describe un día completo: mañana, trabajo, familia, salud, dinero, libertad y emociones."
+      },
+      {
+        key: "identidad",
+        title: "¿Quién tienes que ser para que esa vida sea inevitable?",
+        tip: "Define la persona que debes convertirte: carácter, mentalidad, disciplina y estándares."
+      },
+      {
+        key: "habitos",
+        title: "¿Qué hábitos diarios tiene esa versión de ti?",
+        tip: "Escribe hábitos concretos, medibles y repetibles."
+      },
+      {
+        key: "dejoAtras",
+        title: "¿Qué cosas dejó completamente tu versión 10x?",
+        tip: "Identifica lo que ya no cabe en esa vida."
+      },
+      {
+        key: "estandares",
+        title: "¿Qué estándares no negociables tiene tu vida?",
+        tip: "Convierte tus valores en reglas claras."
+      },
+      {
+        key: "dinero",
+        title: "¿Cómo genera dinero tu versión 10x?",
+        tip: "Define tus fuentes de ingreso y cómo quieres que funcionen."
+      },
+      {
+        key: "fuentePrincipal",
+        title: "¿Cuál es tu fuente principal de ingresos en los próximos 12 meses?",
+        tip: "Elige el foco más realista para crecer primero."
+      },
+      {
+        key: "sistemaMejorar",
+        title: "¿Qué sistema necesitas mejorar para crecer?",
+        tip: "Piensa en el sistema que más impacta tu crecimiento."
+      },
+      {
+        key: "delegar",
+        title: "¿Qué puedes delegar o automatizar?",
+        tip: "Saca de tus manos lo repetitivo o de bajo valor."
+      },
+      {
+        key: "metricas",
+        title: "¿Qué métricas vas a medir?",
+        tip: "Lo que se mide mejora. Elige números clave."
+      },
+      {
+        key: "salud",
+        title: "¿Cómo cuidas tu salud física, mental y emocional?",
+        tip: "Incluye cuerpo, mente, descanso y estrés."
+      },
+      {
+        key: "familia",
+        title: "¿Cómo quieres vivir tus relaciones y familia?",
+        tip: "Describe presencia, comunicación y tiempo de calidad."
+      },
+      {
+        key: "impacto",
+        title: "¿Qué impacto quieres causar en otros?",
+        tip: "Piensa en tu familia, equipo, clientes, comunidad o pacientes."
+      },
+      {
+        key: "razon",
+        title: "¿Por qué es importante lograr esta vida?",
+        tip: "Busca la razón emocional profunda."
+      },
+      {
+        key: "declaracion",
+        title: "Escribe tu declaración final de Visión 10x.",
+        tip: "Redáctala como compromiso personal."
+      }
+    ];
+
+    const finalSections = [
+      ["Mi vida 10x", "vida10x"],
+      ["Mi identidad", "identidad"],
+      ["Mis hábitos no negociables", "habitos", "estandares"],
+      ["Lo que dejo atrás", "dejoAtras"],
+      ["Mi sistema de dinero", "dinero", "fuentePrincipal", "sistemaMejorar", "delegar", "metricas"],
+      ["Mi salud", "salud"],
+      ["Mi familia", "familia"],
+      ["Mi impacto", "impacto"],
+      ["Mi razón profunda", "razon"],
+      ["Mi declaración final", "declaracion"]
+    ];
+
+    let currentStep = Number(localStorage.getItem(STEP_KEY)) || 0;
+    let answers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    const coachView = document.getElementById("coachView");
+    const finalView = document.getElementById("finalView");
+    const questionTitle = document.getElementById("questionTitle");
+    const coachTip = document.getElementById("coachTip");
+    const answerInput = document.getElementById("answerInput");
+    const answerPreview = document.getElementById("answerPreview");
+    const stepText = document.getElementById("stepText");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const toast = document.getElementById("toast");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function cleanAnswer(text) {
+      return text.trim().replace(/\s+/g, " ");
+    }
+
+    function coachRewrite(text, key) {
+      const answer = cleanAnswer(text);
+      if (!answer) return "";
+
+      const starters = {
+        vida10x: "Mi vida 10x se vive así: ",
+        identidad: "Para lograr esa vida, soy una persona que ",
+        habitos: "Mis hábitos diarios no negociables son: ",
+        dejoAtras: "Dejo atrás definitivamente: ",
+        estandares: "Mis estándares no negociables son: ",
+        dinero: "Mi versión 10x genera dinero mediante: ",
+        fuentePrincipal: "Durante los próximos 12 meses mi foco principal de ingresos será: ",
+        sistemaMejorar: "El sistema que necesito mejorar para crecer es: ",
+        delegar: "Voy a delegar o automatizar: ",
+        metricas: "Voy a medir de forma constante: ",
+        salud: "Cuido mi salud física, mental y emocional mediante: ",
+        familia: "Vivo mis relaciones y mi familia con: ",
+        impacto: "El impacto que quiero causar es: ",
+        razon: "Esta vida es importante para mí porque: ",
+        declaracion: "Mi declaración de Visión 10x es: "
+      };
+
+      const strong = answer.length > 120 || /\bsoy\b|\btengo\b|\bvivo\b|\bconstruyo\b|\bmido\b|\bdelego\b|\bcuido\b/i.test(answer);
+      return strong ? answer : starters[key] + answer + ".";
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1400);
+    }
+
+    function saveCurrentAnswer() {
+      const q = questions[currentStep];
+      const raw = answerInput.value.trim();
+      answers[q.key] = {
+        raw,
+        coached: coachRewrite(raw, q.key),
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      localStorage.setItem(STEP_KEY, String(currentStep));
+    }
+
+    function updatePreview() {
+      const q = questions[currentStep];
+      const raw = answerInput.value.trim();
+
+      if (!raw) {
+        answerPreview.style.display = "none";
+        return;
+      }
+
+      answerPreview.innerHTML = `<strong>Versión más clara:</strong><br>${escapeHtml(coachRewrite(raw, q.key))}`;
+      answerPreview.style.display = "block";
+    }
+
+    function renderStep() {
+      const q = questions[currentStep];
+      const saved = answers[q.key]?.raw || "";
+      const completed = Object.values(answers).filter(item => item?.raw?.trim()).length;
+      const progress = Math.round((completed / questions.length) * 100);
+
+      questionTitle.textContent = q.title;
+      coachTip.textContent = q.tip;
+      answerInput.value = saved;
+
+      stepText.textContent = `Pregunta ${currentStep + 1} de ${questions.length}`;
+      progressText.textContent = `${progress}%`;
+      progressFill.style.width = `${progress}%`;
+
+      document.getElementById("backBtn").disabled = currentStep === 0;
+      document.getElementById("nextBtn").textContent = currentStep === questions.length - 1 ? "Guardar y ver visión final" : "Siguiente";
+
+      updatePreview();
+
+      coachView.style.display = "block";
+      finalView.style.display = "none";
+    }
+
+    function getAnswerText(key) {
+      return answers[key]?.coached || "Pendiente de responder.";
+    }
+
+    function buildFinalText() {
+      let text = "MI VISIÓN 10X\n";
+      text += "==============================\n\n";
+
+      finalSections.forEach(section => {
+        const [title, ...keys] = section;
+        text += title.toUpperCase() + "\n";
+        text += "------------------------------\n";
+        keys.forEach(key => {
+          text += "- " + getAnswerText(key) + "\n";
+        });
+        text += "\n";
+      });
+
+      return text;
+    }
+
+    function renderFinal() {
+      saveCurrentAnswer();
+      const visionGrid = document.getElementById("visionGrid");
+      visionGrid.innerHTML = "";
+
+      finalSections.forEach(section => {
+        const [title, ...keys] = section;
+        const card = document.createElement("article");
+        card.className = "vision-section";
+        const content = keys.map(key => getAnswerText(key)).join("\n\n");
+        card.innerHTML = `<h3>${escapeHtml(title)}</h3><p>${escapeHtml(content)}</p>`;
+        visionGrid.appendChild(card);
+      });
+
+      coachView.style.display = "none";
+      finalView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    answerInput.addEventListener("input", () => {
+      saveCurrentAnswer();
+      updatePreview();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (!answerInput.value.trim()) {
+        showToast("Escribe una respuesta antes de avanzar");
+        answerInput.focus();
+        return;
+      }
+
+      saveCurrentAnswer();
+
+      if (currentStep < questions.length - 1) {
+        currentStep++;
+        localStorage.setItem(STEP_KEY, String(currentStep));
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        renderFinal();
+      }
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      saveCurrentAnswer();
+      if (currentStep > 0) {
+        currentStep--;
+        localStorage.setItem(STEP_KEY, String(currentStep));
+        renderStep();
+      }
+    });
+
+    document.getElementById("editBtn").addEventListener("click", () => {
+      answerInput.focus();
+      answerInput.select();
+    });
+
+    document.getElementById("finalBtn").addEventListener("click", renderFinal);
+    document.getElementById("backToCoachBtn").addEventListener("click", renderStep);
+
+    document.getElementById("downloadTxtBtn").addEventListener("click", () => {
+      const blob = new Blob([buildFinalText()], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "mi-vision-10x.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+      renderFinal();
+      setTimeout(() => window.print(), 150);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("¿Seguro que quieres borrar tus respuestas y empezar de nuevo?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STEP_KEY);
+      answers = {};
+      currentStep = 0;
+      renderStep();
+      showToast("Guía reiniciada");
+    });
+
+    const darkModeBtn = document.getElementById("darkModeBtn");
+
+    darkModeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem(DARK_KEY, isDark ? "1" : "0");
+      darkModeBtn.textContent = isDark ? "☀️ Modo claro" : "🌙 Modo oscuro";
+    });
+
+    function initTheme() {
+      const isDark = localStorage.getItem(DARK_KEY) === "1";
+      document.body.classList.toggle("dark", isDark);
+      darkModeBtn.textContent = isDark ? "☀️ Modo claro" : "🌙 Modo oscuro";
+    }
+
+    initTheme();
+    renderStep();
+  </script>
+</body>
+</html>
